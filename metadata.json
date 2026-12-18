@@ -1,0 +1,6 @@
+{
+  "name": "AI Photo Pro",
+  "description": "Professional AI Photo Editor with advanced filters, background removal, and generative AI editing tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
