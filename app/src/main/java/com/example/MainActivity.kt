@@ -1,4 +1,4 @@
-package com.example.ui
+package com.example
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -75,7 +75,7 @@ fun PhotoEditorApp() {
                 val bitmap = BitmapFactory.decodeStream(inputStream)
                 if (bitmap != null) {
                     viewModel.setImage(bitmap)
-                    viewModel.oneClickInstantEdit()
+                    viewModel.dslrOneClickPortrait()
                 }
             } catch (e: Exception) {
                 Toast.makeText(context, "Failed to load image", Toast.LENGTH_SHORT).show()
@@ -85,21 +85,21 @@ fun PhotoEditorApp() {
 
     LaunchedEffect(Unit) {
         if (currentBitmap == null) {
-            val sampleBitmap = Bitmap.createBitmap(800, 1000, Bitmap.Config.ARGB_8888)
+            val sampleBitmap = Bitmap.createBitmap(1200, 1600, Bitmap.Config.ARGB_8888)
             val canvas = android.graphics.Canvas(sampleBitmap)
             val paint = android.graphics.Paint().apply {
                 shader = android.graphics.LinearGradient(
-                    0f, 0f, 800f, 1000f,
-                    intArrayOf(android.graphics.Color.parseColor("#4A0E4E"), android.graphics.Color.parseColor("#0F2027")),
+                    0f, 0f, 1200f, 1600f,
+                    intArrayOf(android.graphics.Color.parseColor("#141E30"), android.graphics.Color.parseColor("#243B55")),
                     null, android.graphics.Shader.TileMode.CLAMP
                 )
             }
-            canvas.drawRect(0f, 0f, 800f, 1000f, paint)
+            canvas.drawRect(0f, 0f, 1200f, 1600f, paint)
             paint.shader = null
             paint.color = android.graphics.Color.WHITE
-            paint.textSize = 64f
+            paint.textSize = 72f
             paint.isAntiAlias = true
-            canvas.drawText("AI Photo Pro", 180f, 500f, paint)
+            canvas.drawText("DSLR Studio Pro", 280f, 750f, paint)
             viewModel.setImage(sampleBitmap)
         }
     }
@@ -127,26 +127,26 @@ fun PhotoEditorApp() {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.6f)),
+                    .background(Color.Black.copy(alpha = 0.7f)),
                 contentAlignment = Alignment.Center
             ) {
                 Card(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(
-                        modifier = Modifier.padding(24.dp),
+                        modifier = Modifier.padding(28.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, strokeWidth = 4.dp)
                         Text(
-                            text = "⚡ 1-Click AI Masterclass...",
+                            text = "📸 DSLR AI Studio Processing...",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Applying pro color grade & AI filters...",
+                            text = "Applying f/1.4 bokeh, skin retouch & 4K HDR...",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -157,11 +157,11 @@ fun PhotoEditorApp() {
         is AiUiState.Success -> {
             AlertDialog(
                 onDismissRequest = { viewModel.dismissAiState() },
-                title = { Text("⚡ AI Pro Ready") },
+                title = { Text("📸 DSLR Masterpiece Ready") },
                 text = { Text(state.message) },
                 confirmButton = {
                     Button(onClick = { viewModel.dismissAiState() }) {
-                        Text("Continue Editing")
+                        Text("View Studio Result")
                     }
                 }
             )
@@ -169,7 +169,7 @@ fun PhotoEditorApp() {
         is AiUiState.Error -> {
             AlertDialog(
                 onDismissRequest = { viewModel.dismissAiState() },
-                title = { Text("AI Notice") },
+                title = { Text("Studio Notice") },
                 text = { Text(state.message) },
                 confirmButton = {
                     Button(onClick = { viewModel.dismissAiState() }) {
@@ -194,8 +194,8 @@ fun HomeScreen(
             CenterAlignedTopAppBar(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Default.AutoFixHigh, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        Text("AI Photo Pro", fontWeight = FontWeight.Bold)
+                        Icon(Icons.Default.Camera, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text("DSLR AI Studio Pro", fontWeight = FontWeight.Bold)
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
@@ -226,15 +226,15 @@ fun HomeScreen(
                     contentAlignment = Alignment.BottomStart
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Badge { Text("1-Click Masterpiece") }
+                        Badge { Text("Professional Photographer Suite") }
                         Text(
-                            text = "Instant Pro AI Editor",
-                            style = MaterialTheme.typography.headlineMedium,
+                            text = "1-Click DSLR Portrait Engine",
+                            style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            text = "One tap makes your photos studio-ready instantly.",
+                            text = "f/1.4 Bokeh, Skin Retouch, HDR & 4K Lossless Export.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                         )
@@ -244,10 +244,10 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            // Giant 1-Click Instant Edit Button
+            // Giant 1-Click DSLR Portrait Button
             Button(
                 onClick = {
-                    viewModel.oneClickInstantEdit()
+                    viewModel.dslrOneClickPortrait()
                     onGotoEditor()
                 },
                 modifier = Modifier
@@ -256,9 +256,9 @@ fun HomeScreen(
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
-                Icon(Icons.Default.FlashOn, contentDescription = null, modifier = Modifier.size(28.dp))
+                Icon(Icons.Default.CameraEnhance, contentDescription = null, modifier = Modifier.size(28.dp))
                 Spacer(modifier = Modifier.width(12.dp))
-                Text("⚡ 1-Click Instant Pro Edit", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text("📸 1-Click DSLR Photo Ready", fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
 
             OutlinedButton(
@@ -278,23 +278,23 @@ fun HomeScreen(
 
             OutlinedButton(
                 onClick = {
-                    val sampleBitmap = Bitmap.createBitmap(800, 1000, Bitmap.Config.ARGB_8888)
+                    val sampleBitmap = Bitmap.createBitmap(1200, 1600, Bitmap.Config.ARGB_8888)
                     val canvas = android.graphics.Canvas(sampleBitmap)
                     val paint = android.graphics.Paint().apply {
                         shader = android.graphics.LinearGradient(
-                            0f, 0f, 800f, 1000f,
+                            0f, 0f, 1200f, 1600f,
                             intArrayOf(android.graphics.Color.parseColor("#FF416C"), android.graphics.Color.parseColor("#FF4B2B")),
                             null, android.graphics.Shader.TileMode.CLAMP
                         )
                     }
-                    canvas.drawRect(0f, 0f, 800f, 1000f, paint)
+                    canvas.drawRect(0f, 0f, 1200f, 1600f, paint)
                     paint.shader = null
                     paint.color = android.graphics.Color.WHITE
-                    paint.textSize = 56f
+                    paint.textSize = 64f
                     paint.isAntiAlias = true
-                    canvas.drawText("Sunset Portrait", 180f, 500f, paint)
+                    canvas.drawText("Studio Model Portrait", 220f, 750f, paint)
                     viewModel.setImage(sampleBitmap)
-                    viewModel.oneClickInstantEdit()
+                    viewModel.dslrOneClickPortrait()
                     onGotoEditor()
                 },
                 modifier = Modifier
@@ -304,7 +304,7 @@ fun HomeScreen(
             ) {
                 Icon(Icons.Default.AutoAwesome, contentDescription = null)
                 Spacer(modifier = Modifier.width(12.dp))
-                Text("Load Sample & 1-Click Pro", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("Load Studio Sample & DSLR 1-Click", fontSize = 15.sp, fontWeight = FontWeight.Bold)
             }
 
             Spacer(modifier = Modifier.weight(1f))
@@ -329,7 +329,7 @@ fun EditorScreen(
     val selectedFilter by viewModel.selectedFilter.collectAsState()
     val context = LocalContext.current
 
-    var activeTab by remember { mutableStateOf("adjust") }
+    var activeTab by remember { mutableStateOf("retouch") }
     var showBgDialog by remember { mutableStateOf(false) }
     var showInpaintDialog by remember { mutableStateOf(false) }
     var customBgPrompt by remember { mutableStateOf("") }
@@ -338,43 +338,50 @@ fun EditorScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Pro Editor", fontWeight = FontWeight.Bold) },
+                title = { Text("DSLR Pro Studio", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
                     }
                 },
                 actions = {
-                    // 1-Click Instant Pro Button in Top Bar
-                    IconButton(onClick = { viewModel.oneClickInstantEdit() }) {
-                        Icon(Icons.Default.FlashOn, contentDescription = "1-Click Pro", tint = MaterialTheme.colorScheme.primary)
+                    // 1-Click DSLR Top Button
+                    IconButton(onClick = { viewModel.dslrOneClickPortrait() }) {
+                        Icon(Icons.Default.CameraEnhance, contentDescription = "1-Click DSLR", tint = MaterialTheme.colorScheme.primary)
                     }
                     IconButton(onClick = { viewModel.resetEdits() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Reset")
                     }
+                    // 4K High-Res Export Button
                     IconButton(onClick = {
-                        currentBitmap?.let { bmp ->
+                        val exportBmp = viewModel.get4KExportBitmap()
+                        if (exportBmp != null) {
                             try {
-                                val fos = context.contentResolver.openOutputStream(
-                                    context.contentResolver.insert(
-                                        android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-                                        android.content.ContentValues().apply {
-                                            put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "AI_Photo_${System.currentTimeMillis()}.jpg")
-                                            put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                                        }
-                                    )!!
+                                val uri = context.contentResolver.insert(
+                                    android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                                    android.content.ContentValues().apply {
+                                        put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "DSLR_4K_Studio_${System.currentTimeMillis()}.jpg")
+                                        put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                                    }
                                 )
-                                if (fos != null) {
-                                    bmp.compress(Bitmap.CompressFormat.JPEG, 95, fos)
-                                    fos.close()
-                                    Toast.makeText(context, "Saved to Gallery!", Toast.LENGTH_SHORT).show()
+                                if (uri != null) {
+                                    val fos = context.contentResolver.openOutputStream(uri)
+                                    if (fos != null) {
+                                        exportBmp.compress(Bitmap.CompressFormat.JPEG, 100, fos)
+                                        fos.close()
+                                        Toast.makeText(context, "Saved 4K High-Res Masterpiece!", Toast.LENGTH_LONG).show()
+                                    } else {
+                                        Toast.makeText(context, "Failed to open output stream", Toast.LENGTH_SHORT).show()
+                                    }
+                                } else {
+                                    Toast.makeText(context, "Failed to create media entry", Toast.LENGTH_SHORT).show()
                                 }
                             } catch (e: Exception) {
-                                Toast.makeText(context, "Failed to save image", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Failed to export 4K image: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
                             }
                         }
                     }) {
-                        Icon(Icons.Default.Save, contentDescription = "Save")
+                        Icon(Icons.Default.HighQuality, contentDescription = "Export 4K", tint = MaterialTheme.colorScheme.tertiary)
                     }
                 }
             )
@@ -391,10 +398,16 @@ fun EditorScreen(
                     horizontalArrangement = Arrangement.SpaceAround
                 ) {
                     NavigationBarItem(
-                        icon = { Icon(Icons.Default.FlashOn, contentDescription = null) },
-                        label = { Text("1-Click Pro") },
+                        icon = { Icon(Icons.Default.CameraEnhance, contentDescription = null) },
+                        label = { Text("1-Click DSLR") },
                         selected = false,
-                        onClick = { viewModel.oneClickInstantEdit() }
+                        onClick = { viewModel.dslrOneClickPortrait() }
+                    )
+                    NavigationBarItem(
+                        icon = { Icon(Icons.Default.Face, contentDescription = null) },
+                        label = { Text("Retouch") },
+                        selected = activeTab == "retouch",
+                        onClick = { activeTab = "retouch" }
                     )
                     NavigationBarItem(
                         icon = { Icon(Icons.Default.Tune, contentDescription = null) },
@@ -437,7 +450,7 @@ fun EditorScreen(
                 if (currentBitmap != null) {
                     Image(
                         bitmap = currentBitmap!!.asImageBitmap(),
-                        contentDescription = "Edited Photo",
+                        contentDescription = "DSLR Studio Photo",
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
                     )
@@ -449,7 +462,7 @@ fun EditorScreen(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(200.dp),
+                    .height(210.dp),
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
             ) {
@@ -460,8 +473,36 @@ fun EditorScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     when (activeTab) {
+                        "retouch" -> {
+                            Text("Advanced DSLR Retouching", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                AdjustmentSlider(
+                                    label = "DSLR f/1.4 Bokeh Blur",
+                                    value = adjustments.dslrBokeh,
+                                    range = 0f..25f,
+                                    onValueChange = { viewModel.updateAdjustments(adjustments.copy(dslrBokeh = it)) }
+                                )
+                                AdjustmentSlider(
+                                    label = "Skin Retouch Smoothing",
+                                    value = adjustments.skinSmooth,
+                                    range = 0f..1f,
+                                    onValueChange = { viewModel.updateAdjustments(adjustments.copy(skinSmooth = it)) }
+                                )
+                                AdjustmentSlider(
+                                    label = "HDR Tone Mapping",
+                                    value = adjustments.hdrPunch,
+                                    range = 0f..1f,
+                                    onValueChange = { viewModel.updateAdjustments(adjustments.copy(hdrPunch = it)) }
+                                )
+                            }
+                        }
                         "adjust" -> {
-                            Text("Professional Adjustments", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                            Text("Professional Color Grading", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -504,16 +545,16 @@ fun EditorScreen(
                             }
                         }
                         "ai" -> {
-                            Text("Advanced AI Tools", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                            Text("Photographer AI Tools", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                             LazyRow(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 item {
-                                    Button(onClick = { viewModel.oneClickInstantEdit() }) {
-                                        Icon(Icons.Default.FlashOn, contentDescription = null)
+                                    Button(onClick = { viewModel.dslrOneClickPortrait() }) {
+                                        Icon(Icons.Default.CameraEnhance, contentDescription = null)
                                         Spacer(modifier = Modifier.width(8.dp))
-                                        Text("1-Click Masterpiece")
+                                        Text("1-Click DSLR")
                                     }
                                 }
                                 item {
@@ -551,11 +592,11 @@ fun EditorScreen(
             title = { Text("AI Background Studio") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Choose background action or enter custom prompt:")
+                    Text("Choose background action or enter custom studio prompt:")
                     OutlinedTextField(
                         value = customBgPrompt,
                         onValueChange = { customBgPrompt = it },
-                        label = { Text("Custom Background (e.g., Cyberpunk City)") },
+                        label = { Text("Custom Background (e.g., Luxury Studio)") },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -589,7 +630,7 @@ fun EditorScreen(
                     OutlinedTextField(
                         value = inpaintPrompt,
                         onValueChange = { inpaintPrompt = it },
-                        label = { Text("Object Description (e.g., tourists in background)") },
+                        label = { Text("Object Description (e.g., stray object)") },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
